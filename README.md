@@ -2,6 +2,16 @@
 
 An API to create Heroku-like memorable random names for URLs
 
+### Web UI
+
+Open the app root to create a shoutlink or inspect an existing one:
+
+```
+/
+```
+
+The UI uses the same API endpoints documented below, so existing API clients keep working unchanged.
+
 #### Shorten a URL
 
 ```
