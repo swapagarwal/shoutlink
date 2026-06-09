@@ -50,4 +50,11 @@ bundle install
 bundle exec rackup
 ```
 
+To run the test suite, create a test database and run:
+
+```
+createdb shoutlink_test
+bundle exec rspec
+```
+
 Replace the hostname in the examples with `localhost:9292` for local development.
