@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoutlink — private memorable links</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #101827; color: #ecf2ff; }
+    main { width: min(760px, calc(100% - 32px)); margin: 8vh auto; }
+    h1 { font-size: clamp(2rem, 7vw, 4rem); margin-bottom: .25rem; }
+    .lede { color: #b8c6e3; font-size: 1.1rem; line-height: 1.6; }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    section { background: #19243a; border: 1px solid #2d3e61; border-radius: 16px; padding: 22px; }
+    label { display: block; margin: 14px 0 6px; font-weight: 650; }
+    input, button { box-sizing: border-box; width: 100%; border-radius: 8px; padding: 12px; font: inherit; }
+    input { border: 1px solid #496188; background: #0f1728; color: inherit; }
+    button { margin-top: 18px; border: 0; background: #58d4a9; color: #07140f; font-weight: 750; cursor: pointer; }
+    .note { color: #9eb0ce; font-size: .9rem; line-height: 1.5; }
+    .result { margin-top: 20px; border-left: 4px solid #58d4a9; padding: 12px 16px; overflow-wrap: anywhere; }
+    .result:empty { display: none; }
+    .result.error { border-color: #ff7b8b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shoutlink</h1>
+    <p class="lede">Create a memorable short link without giving the server the destination. Encryption and decryption happen only in your browser.</p>
+    <div class="grid">
+      <section>
+        <h2>Create an encrypted link</h2>
+        <form data-create-form>
+          <label for="create-url">Destination URL</label>
+          <input id="create-url" name="url" type="url" required placeholder="https://example.com/private">
+          <label for="create-passphrase">Passphrase</label>
+          <input id="create-passphrase" name="passphrase" type="password" required minlength="12" autocomplete="new-password">
+          <p class="note">The passphrase never leaves this browser. Share it separately from the Shoutlink URL.</p>
+          <button type="submit">Encrypt and create</button>
+        </form>
+      </section>
+      <section>
+        <h2>Open an encrypted link</h2>
+        <form data-open-form>
+          <label for="open-id">Shoutlink ID</label>
+          <input id="open-id" name="id" required autocomplete="off" placeholder="blue-bird">
+          <label for="open-passphrase">Passphrase</label>
+          <input id="open-passphrase" name="passphrase" type="password" required minlength="12" autocomplete="current-password">
+          <button type="submit">Decrypt and open</button>
+        </form>
+      </section>
+    </div>
+    <p class="result" role="status" aria-live="polite" data-result></p>
+  </main>
+  <script src="/crypto.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
